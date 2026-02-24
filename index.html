@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineVault · Movie Discovery</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="gradient-bg">
+        <div class="gradient-sphere"></div>
+        <div class="gradient-sphere"></div>
+        <div class="gradient-sphere"></div>
+    </div>
+
+    <!-- Main App -->
+    <div class="app">
+        <!-- Header with Glass Effect -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo-wrapper">
+                    <h1 class="logo">
+                        <span class="logo-icon">🎬</span>
+                        <span class="logo-text">CineVault</span>
+                    </h1>
+                    <p class="tagline">discover · collect · watch</p>
+                </div>
+                
+                <!-- Theme Toggle - Elegant -->
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-sun"></i>
+                    <i class="fas fa-moon"></i>
+                    <div class="toggle-track"></div>
+                </button>
+            </div>
+        </header>
+
+        <!-- Search Section - Hero Style -->
+        <section class="hero-search">
+            <div class="search-container">
+                <div class="search-box">
+                    <i class="fas fa-search search-icon"></i>
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="Search for any movie..." 
+                        autocomplete="off"
+                    >
+                    <button class="search-btn" id="searchBtn">
+                        <span>Search</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+                
+                <!-- Filter Chips - Much Better UI -->
+                <div class="filter-chips" id="filterChips">
+                    <button class="chip active" data-filter="all">All</button>
+                    <button class="chip" data-filter="2024">2024</button>
+                    <button class="chip" data-filter="2023">2023</button>
+                    <button class="chip" data-filter="action">Action</button>
+                    <button class="chip" data-filter="comedy">Comedy</button>
+                    <button class="chip" data-filter="drama">Drama</button>
+                    <button class="chip" data-filter="horror">Horror</button>
+                    <button class="chip" data-filter="scifi">Sci-Fi</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Collection Tabs - Beautiful Cards -->
+            <div class="collection-tabs">
+                <button class="collection-tab active" data-view="search">
+                    <i class="fas fa-compass"></i>
+                    <span>Discover</span>
+                </button>
+                <button class="collection-tab" data-view="watchlater">
+                    <i class="fas fa-bookmark"></i>
+                    <span>Watch Later</span>
+                    <span class="badge" id="watchLaterBadge">0</span>
+                </button>
+                <button class="collection-tab" data-view="watched">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Watched</span>
+                    <span class="badge" id="watchedBadge">0</span>
+                </button>
+            </div>
+
+            <!-- Loading State -->
+            <div class="loading-state" id="loadingState">
+                <div class="loader"></div>
+                <p>Discovering amazing movies...</p>
+            </div>
+
+            <!-- Movies Grid Section -->
+            <div class="movies-section active" id="searchSection">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i class="fas fa-fire"></i>
+                        Trending Now
+                    </h2>
+                    <span class="results-count" id="resultsCount">0 results</span>
+                </div>
+                <div class="movies-grid" id="moviesGrid"></div>
+            </div>
+
+            <div class="movies-section" id="watchLaterSection">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i class="fas fa-bookmark"></i>
+                        Your Watch Later
+                    </h2>
+                </div>
+                <div class="movies-grid" id="watchLaterGrid"></div>
+            </div>
+
+            <div class="movies-section" id="watchedSection">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i class="fas fa-check-circle"></i>
+                        Already Watched
+                    </h2>
+                </div>
+                <div class="movies-grid" id="watchedGrid"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Movie Modal -->
+    <div class="modal" id="movieModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-container">
+            <button class="modal-close">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-content" id="modalContent">
+                <!-- Content loaded dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Scroll to Top -->
+    <button class="scroll-top" id="scrollTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
